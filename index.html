@@ -1581,22 +1581,30 @@ function doGet(e) {
         };
 
         window.toggleDashboard = function(show) {
-            const survey = document.getElementById('surveyContainer');
-            const thankYou = document.getElementById('thankYouCard');
-            const dashboard = document.getElementById('teacherDashboard');
+    const survey = document.getElementById('surveyContainer');
+    const thankYou = document.getElementById('thankYouCard');
+    const dashboard = document.getElementById('teacherDashboard');
 
-            if (show) {
-                survey.classList.add('hidden');
-                thankYou.classList.add('hidden');
-                dashboard.classList.remove('hidden');
-                window.fetchFromGoogleSheets();
-                window.renderDashboard();
-            } else {
-                dashboard.classList.add('hidden');
-                survey.classList.remove('hidden');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
+    if (show) {
+        const password = prompt("أدخلي كلمة مرور لوحة المعلمة:");
+
+        if (password !== "sciences1233") {
+            alert("كلمة المرور غير صحيحة");
+            return;
+        }
+
+        survey.classList.add('hidden');
+        thankYou.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        window.fetchFromGoogleSheets();
+        window.renderDashboard();
+    } else {
+        dashboard.classList.add('hidden');
+        survey.classList.remove('hidden');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
         window.toggleSheetsSetup = function() {
             document.getElementById('sheetsSetupPanel').classList.toggle('hidden');
